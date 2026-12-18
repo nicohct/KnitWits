@@ -1,0 +1,21 @@
+## Interface: 16001
+## Title: Knit Wits
+## Notes: Guild crafting directory: who can make what, shared inside your guild.
+## Notes-esES: Directorio de profesiones de la guild: quién fabrica qué.
+## Notes-esMX: Directorio de profesiones de la guild: quién fabrica qué.
+## Author: Nico
+## Version: 0.1.8
+## IconTexture: Interface\Icons\INV_Fabric_Wool_02
+## AddonCompartmentFunc: KnitWits_OnAddonCompartmentClick
+## OptionalDeps: Auctionator
+## SavedVariables: KnitWitsDB
+
+Locales.lua
+Core.lua
+Professions.lua
+Roster.lua
+Comm.lua
+Directory.lua
+Tooltip.lua
+UI\Window.lua
+UI\Minimap.lua
