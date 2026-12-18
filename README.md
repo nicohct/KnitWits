@@ -17,6 +17,8 @@ See who in your guild has each profession, browse every recipe like the auction 
   - An auction-house style filter by item type and subtype, plus an "Only known in the guild" option.
   - Item level and required level columns, with names in their quality color.
   - Click a column title to sort.
+
+  ![Auction-house style type filter](docs/screenshots/filter.png)
 - **Detail pane.** Shows who can craft the selected item (online first) and its materials, with how many of each you already carry. It has buttons to whisper the crafter or link the item.
 - **Works with the auction house.**
   - Shift-click a material or item to put it in the auction house search, the same as from your bags.
@@ -30,7 +32,7 @@ See who in your guild has each profession, browse every recipe like the auction 
 |---|---|
 | ![Guild members and their professions](docs/screenshots/members.png) | ![Your own recipe list](docs/screenshots/my-recipes.png) |
 
-*The screenshots are from early versions, before the catalog filter and level columns were added. The other members' names are blurred.*
+*Screenshots are illustrative mockups of the addon's window. All character names are made up.*
 
 ## Installation
 
