@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+- The recipe catalog is the main view: every recipe in the game, each with who in the guild can craft it, or "Nobody in the guild can craft this".
+- Bundled catalog (Data.lua) with Blacksmithing, Cooking, First Aid and Mining, with materials, read from the Forever client. Built with tools/catalog.py.
+- Fixed: Mining stored Blacksmithing recipes.
+
 ## 0.1.8
 - Ctrl-click an item (list, detail pane or materials) to preview it in the dressing room.
 

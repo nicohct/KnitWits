@@ -56,6 +56,7 @@ function D.Rebuild()
         for skill, p in pairs(rec.profs or {}) do
             local count = 0
             for rid, iid in pairs(p.recipes or {}) do
+              if not ns.WrongSkill(rid, skill) then
                 count = count + 1
                 local r = byRecipe[rid]
                 if not r then
@@ -69,6 +70,7 @@ function D.Rebuild()
                     byItem[iid] = byItem[iid] or {}
                     table.insert(byItem[iid], full)
                 end
+              end
             end
             local known = e.profs[skill]
             e.profs[skill] = {
@@ -83,11 +85,24 @@ function D.Rebuild()
         local skill = tonumber(key:sub(2))
         local p = skill and cat.profs and cat.profs[skill]
         for rid, iid in pairs(p and p.recipes or {}) do
-            if not byRecipe[rid] then
+            if not byRecipe[rid] and not ns.WrongSkill(rid, skill) then
                 local r = { rid = rid, iid = iid or 0, skill = skill, crafters = {} }
                 byRecipe[rid] = r
                 table.insert(recipes, r)
                 if iid and iid > 0 and not itemRecipe[iid] then
+                    itemRecipe[iid] = rid
+                end
+            end
+        end
+    end
+    -- The bundled catalog: every recipe of the game we know of.
+    for skill, list in pairs(ns.BaseCatalog or {}) do
+        for rid, iid in pairs(list) do
+            if not byRecipe[rid] then
+                local r = { rid = rid, iid = iid, skill = skill, crafters = {} }
+                byRecipe[rid] = r
+                table.insert(recipes, r)
+                if iid > 0 and not itemRecipe[iid] then
                     itemRecipe[iid] = rid
                 end
             end
@@ -206,6 +221,14 @@ function D.Reagents(rid)
     local saved = cache and cache[rid]
     if saved then
         return saved
+    end
+    local base = ns.BaseReagents and ns.BaseReagents[rid]
+    if base then
+        local out = {}
+        for item, qty in base:gmatch("(%d+)%*(%d+)") do
+            table.insert(out, { itemID = tonumber(item), qty = tonumber(qty) })
+        end
+        return out
     end
     local live = D.ReadReagents(rid)
     if live and cache then

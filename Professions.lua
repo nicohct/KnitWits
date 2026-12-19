@@ -85,7 +85,9 @@ function P.MergeCatalog(skill, recipes, stamp)
     local list = cat.profs[skill].recipes
     local added = false
     for rid, iid in pairs(recipes) do
-        if list[rid] == nil or (list[rid] == 0 and iid > 0) then
+        if ns.WrongSkill(rid, skill) then
+            -- belongs to another profession: skip it
+        elseif list[rid] == nil or (list[rid] == 0 and iid > 0) then
             list[rid] = iid
             added = true
         end
@@ -155,6 +157,37 @@ local function Viewing()
 end
 
 -- Which of our professions (by skill line id) the open window shows.
+-- True when the game says (or the bundled catalog knows) that a recipe in the
+-- open window belongs to a different profession. Right after switching
+-- windows the game can still hand out the previous profession's list.
+function P.OtherProfession(rid, skill)
+    local T = C_TradeSkillUI
+    if T.GetProfessionInfoByRecipeID then
+        local ok, info = pcall(T.GetProfessionInfoByRecipeID, rid)
+        if ok and type(info) == "table" and (info.professionID or 0) > 0 then
+            local id, parent = info.professionID, info.parentProfessionID
+            if id ~= skill and parent ~= skill and L.PROF[id] then
+                return true
+            end
+        end
+    end
+    return ns.WrongSkill(rid, skill)
+end
+
+-- Removes recipes filed under the wrong profession from your own records.
+function P.CleanOwn()
+    for _, rec in pairs(ns.db.own or {}) do
+        for skill, p in pairs(rec.profs or {}) do
+            for rid in pairs(p.recipes or {}) do
+                if ns.WrongSkill(rid, skill) then
+                    p.recipes[rid] = nil
+                    rec.stamp = time()
+                end
+            end
+        end
+    end
+end
+
 local function OpenSkill(rec)
     local T = C_TradeSkillUI
     local info = (T.GetBaseProfessionInfo and T.GetBaseProfessionInfo())
@@ -335,7 +368,7 @@ function P.ScanOpenWindow(verbose)
     local count = 0
     for _, id in ipairs(T.GetAllRecipeIDs() or {}) do
         local info = T.GetRecipeInfo and T.GetRecipeInfo(id)
-        if info then
+        if info and not P.OtherProfession(id, skill) then
             local item = P.OutputItem(id)
             all[id] = item
             if info.learned then
@@ -398,6 +431,7 @@ ns.On("SKILL_LINES_CHANGED", function()
 end)
 ns.On("PLAYER_ENTERING_WORLD", function(isLogin, isReload)
     if isLogin or isReload then
+        P.CleanOwn()
         C_Timer.After(3, P.ScanRanks)
     end
 end)

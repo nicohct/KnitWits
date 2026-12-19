@@ -4,7 +4,7 @@
 ## Notes-esES: Directorio de profesiones de la guild: quién fabrica qué.
 ## Notes-esMX: Directorio de profesiones de la guild: quién fabrica qué.
 ## Author: Nico
-## Version: 0.1.8
+## Version: 0.1.9
 ## IconTexture: Interface\Icons\INV_Fabric_Wool_02
 ## AddonCompartmentFunc: KnitWits_OnAddonCompartmentClick
 ## OptionalDeps: Auctionator
@@ -12,6 +12,7 @@
 
 Locales.lua
 Core.lua
+Data.lua
 Professions.lua
 Roster.lua
 Comm.lua

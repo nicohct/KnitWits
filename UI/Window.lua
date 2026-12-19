@@ -23,7 +23,7 @@ local LVL_W = 44         -- width of the level columns
 local FitRows            -- defined further down
 local detailKey       -- member whose recipes are shown (nil = directory)
 local selectedRid     -- recipe shown in the detail pane
-local catalogMode = false -- browse every recipe (catalog) instead of members
+local catalogMode = true  -- main view: every recipe of the game; false = members
 local filter = {}         -- catalog filter: classID, subID, known
 local FILTER_H = 28
 
@@ -473,7 +473,7 @@ function UI.Refresh()
     end
     RefreshSide()
     win.meBtn:SetText(detailKey and ("< " .. L.BACK) or L.MY_RECIPES)
-    win.catBtn:SetText(catalogMode and ("< " .. L.BACK) or L.CATALOG)
+    win.catBtn:SetText(catalogMode and L.MEMBERS_BTN or L.CATALOG)
     win.catBtn:SetShown(not detailKey)
     if detailKey then
         mode = "recipes"

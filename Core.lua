@@ -154,6 +154,27 @@ function ns.QualityColor(q)
     return "|cffffffff"
 end
 
+-- Profession of a recipe according to the bundled catalog (nil = unknown).
+local baseSkill
+function ns.RecipeSkill(rid)
+    if not baseSkill then
+        baseSkill = {}
+        for skill, list in pairs(ns.BaseCatalog or {}) do
+            for id in pairs(list) do
+                baseSkill[id] = skill
+            end
+        end
+    end
+    return baseSkill[rid]
+end
+
+-- True when a recipe filed under a profession belongs to another one (the
+-- game once handed Blacksmithing recipes to the Mining window).
+function ns.WrongSkill(rid, skill)
+    local s = ns.RecipeSkill(rid)
+    return s ~= nil and s ~= skill
+end
+
 function ns.ClassColor(classFile)
     local colors = CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS
     local c = classFile and colors and colors[classFile]
